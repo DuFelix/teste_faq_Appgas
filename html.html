@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQ Appgas - Guia Completo do Revendedor</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #0056b3;
+            --secondary-color: #28a745;
+            --text-color: #333;
+            --bg-light: #f8f9fa;
+            --border-color: #e9ecef;
+            --sidebar-width: 280px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            color: var(--text-color);
+            line-height: 1.6;
+            background-color: #fff;
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar Navigation */
+        .sidebar {
+            width: var(--sidebar-width);
+            background-color: #f1f3f5;
+            height: 100vh;
+            position: fixed;
+            top: 0;
+            left: 0;
+            overflow-y: auto;
+            border-right: 1px solid var(--border-color);
+            padding: 20px 0;
+            z-index: 1000;
+        }
+
+        .sidebar-header {
+            padding: 0 20px 20px;
+            border-bottom: 1px solid #ddd;
+            margin-bottom: 20px;
+        }
+
+        .sidebar-header h1 {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--primary-color);
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .sidebar-header span {
+            color: var(--secondary-color);
+        }
+
+        .nav-links {
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-bottom: 2px;
+        }
+
+        .nav-links a {
+            display: block;
+            padding: 12px 20px;
+            text-decoration: none;
+            color: #555;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.2s;
+            border-left: 4px solid transparent;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            background-color: #e9ecef;
+            color: var(--primary-color);
+            border-left-color: var(--primary-color);
+        }
+
+        .nav-links i {
+            margin-right: 10px;
+            width: 20px;
+            text-align: center;
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-left: var(--sidebar-width);
+            flex: 1;
+            padding: 40px 60px;
+            max-width: 1200px;
+        }
+
+        section {
+            margin-bottom: 60px;
+            scroll-margin-top: 20px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 40px;
+        }
+
+        section:last-child {
+            border-bottom: none;
+        }
+
+        h2 {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--primary-color);
+            font-size: 32px;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+        }
+
+        h2 i {
+            margin-right: 15px;
+            color: var(--secondary-color);
+        }
+
+        .qa-block {
+            margin-bottom: 30px;
+        }
+
+        .question {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            font-size: 18px;
+            color: #222;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .question span {
+            color: var(--primary-color);
+            margin-right: 8px;
+            font-weight: 700;
+        }
+
+        .answer {
+            margin-bottom: 15px;
+            padding-left: 25px;
+            color: #444;
+        }
+
+        /* Message Box */
+        .message-box {
+            background-color: #e3f2fd;
+            border-left: 5px solid var(--primary-color);
+            padding: 20px;
+            border-radius: 4px;
+            margin: 20px 0 20px 25px;
+            font-size: 15px;
+            color: #0c5460;
+        }
+
+        .message-box strong {
+            display: block;
+            margin-bottom: 10px;
+            color: var(--primary-color);
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        /* Lists */
+        ul {
+            padding-left: 45px;
+            margin-bottom: 15px;
+        }
+
+        li {
+            margin-bottom: 5px;
+        }
+
+        /* Tables */
+        .table-responsive {
+            overflow-x: auto;
+            margin: 20px 0 20px 25px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #fff;
+            border: 1px solid #ddd;
+        }
+
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background-color: var(--primary-color);
+            color: #fff;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+
+        /* Ranking Categories styling */
+        .ranking-badges {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin: 20px 0 20px 25px;
+        }
+        .badge {
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-weight: bold;
+            color: white;
+            font-family: 'Montserrat', sans-serif;
+        }
+        .bg-diamond { background: linear-gradient(45deg, #b9f2ff, #0056b3); color: #003366; }
+        .bg-gold { background: linear-gradient(45deg, #ffd700, #ffaa00); }
+        .bg-silver { background: linear-gradient(45deg, #e0e0e0, #9e9e9e); color: #333; }
+        .bg-bronze { background: linear-gradient(45deg, #cd7f32, #8b4513); }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .sidebar {
+                transform: translateX(-100%);
+                transition: transform 0.3s ease;
+            }
+            .sidebar.active {
+                transform: translateX(0);
+            }
+            .main-content {
+                margin-left: 0;
+                padding: 20px;
+            }
+            .mobile-menu-btn {
+                display: block;
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                z-index: 1001;
+                background: var(--primary-color);
+                color: white;
+                border: none;
+                padding: 10px 15px;
+                border-radius: 5px;
+                cursor: pointer;
+            }
+        }
+        @media (min-width: 993px) {
+            .mobile-menu-btn {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Mobile Menu Button -->
+    <button class="mobile-menu-btn" onclick="toggleSidebar()">
+        <i class="fa-solid fa-bars"></i> Menu
+    </button>
+
+    <!-- Sidebar -->
+    <nav class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h1>Appgas <span>FAQ</span></h1>
+            <p>Guia do Revendedor</p>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#taxas" onclick="closeSidebar()"><i class="fa-solid fa-percent"></i> Taxas e Cobranças</a></li>
+            <li><a href="#pagamentos" onclick="closeSidebar()"><i class="fa-solid fa-file-invoice-dollar"></i> Pagamentos e Cupons</a></li>
+            <li><a href="#gestao" onclick="closeSidebar()"><i class="fa-solid fa-desktop"></i> Gestão no Painel</a></li>
+            <li><a href="#cadastro" onclick="closeSidebar()"><i class="fa-solid fa-id-card"></i> Cadastro e Dados</a></li>
+            <li><a href="#problemas" onclick="closeSidebar()"><i class="fa-solid fa-triangle-exclamation"></i> Problemas e Soluções</a></li>
+            <li><a href="#faturamento" onclick="closeSidebar()"><i class="fa-solid fa-chart-line"></i> Processo de Faturamento</a></li>
+            <li><a href="#ranking" onclick="closeSidebar()"><i class="fa-solid fa-trophy"></i> Ranking Appgas</a></li>
+            <li><a href="#entrega" onclick="closeSidebar()"><i class="fa-solid fa-truck"></i> Entrega e Clientes</a></li>
+            <li><a href="#antecipacao" onclick="closeSidebar()"><i class="fa-solid fa-money-bill-transfer"></i> Antecipação</a></li>
+        </ul>
+        
+        <div style="padding: 20px; margin-top: 20px; border-top: 1px solid #ddd;">
+            <p style="font-size: 12px; color: #666; margin-bottom: 5px;">Contatos:</p>
+            <p style="font-size: 13px;"><strong>Comercial:</strong><br>11 97300-1582</p>
+            <p style="font-size: 13px; margin-top: 10px;"><strong>Financeiro:</strong><br>55 11 97208-5278</p>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        
+        <header style="margin-bottom: 40px; border-bottom: 2px solid var(--primary-color); padding-bottom: 20px;">
+            <h1 style="font-family: 'Montserrat', sans-serif; color: var(--primary-color);">Guia para Revendedores Appgas</h1>
+            <p style="font-size: 18px; color: #666;">Aqui você encontrará respostas para as perguntas mais comuns sobre a operação da sua revenda na plataforma.</p>
+        </header>
+
+        <!-- 1. Taxas e Cobranças -->
+        <section id="taxas">
+            <h2><i class="fa-solid fa-percent"></i> 1. Taxas e Cobranças</h2>
+            
+            <div class="qa-block">
+                <div class="question"><span>P:</span> Qual é a taxa atual cobrada sobre os pedidos?</div>
+                <div class="answer">
+                    Atualmente, a taxa cobrada é de <strong>8%</strong> sobre o valor de qualquer pedido entregue através da plataforma, seja pelo aplicativo ou por parcerias.
+                    <br><br>
+                    <a href="https://www.youtube.com/watch?v=VGVGuEtIlC0" target="_blank" style="color: var(--primary-color);"><i class="fa-brands fa-youtube"></i> Ver vídeo explicativo de apoio</a>
+                </div>
+                <div class="message-box">
+                    <strong>Mensagem para o revendedor:</strong>
+                    "Prezado parceiro, a taxa para pedidos do aplicativo e pedidos de parcerias atualmente está em 8%. Ficamos à disposição para demais esclarecimentos."
+                </div>
+            </div>
+
+            <div class="qa-block">
+                <div class="question"><span>P:</span> Como funciona a cobrança de taxa mínima para pedidos cancelados?</div>
+                <div class="answer">
+                    A taxa mínima é uma cobrança aplicada quando o revendedor recusa, cancela ou não consegue entregar um pedido. O objetivo é reduzir o número de cancelamentos e melhorar a experiência na plataforma. Ela só é aplicada quando o cancelamento ocorre por motivos que o revendedor poderia ter evitado, utilizando as ferramentas do painel (como ajuste de preços, estoque e horário de funcionamento).
+                    <br><br>
+                    <strong>Casos em que a taxa mínima é cobrada:</strong>
+                    <ul>
+                        <li>Demora no aceite do pedido.</li>
+                        <li>Alegação de que o pedido está fora da área de cobertura.</li>
+                        <li>Cancelamento solicitado pelo motorista.</li>
+                        <li>Preço desatualizado.</li>
+                        <li>Horário de entrega desatualizado.</li>
+                        <li>Cancelamento sem justificativa prévia via WhatsApp.</li>
+                    </ul>
+                    <em>Importante: Pedidos cancelados pelo cliente não geram cobrança para a revenda.</em>
+                </div>
+                <div class="message-box">
+                    <strong>Mensagem para o revendedor:</strong>
+                    "Prezado revendedor, a cobrança de pedidos cancelados só ocorre quando o revendedor recusar, cancelar ou deixar de entregar um pedido. Exemplo: pedido cancelado porque a revenda estava fechada, será cobrado, pois o revendedor é responsável pela gestão dos seus horários de funcionamento e consegue fazer essas alterações diretamente em seu painel... Com o painel você possui todas as ferramentas necessárias para que gerencie os novos pedidos da melhor forma."
+                </div>
+            </div>
+
+            <div class="qa-block">
+                <div class="question"><span>P:</span> Qual o valor cobrado da taxa mínima de cancelamento?</div>
+                <div class="answer">
+                    O valor da taxa mínima é de <strong>R$3,00</strong> por pedido perdido.
+                </div>
+            </div>
+
+            <div class="qa-block">
+                <div class="question"><span>P:</span> O que é a taxa de serviço cobrada do cliente?</div>
+                <div class="answer">
+                    É um valor de conveniência (atualmente em teste, no valor de R$1,99) pago pelo cliente em alguns pedidos realizados pelo aplicativo. Este valor é repassado integralmente para a Appgas e deve ser cobrado do cliente no valor total do pedido. É fundamental verificar o valor final de cada pedido no painel para realizar a cobrança correta.
+                </div>
+                <div class="message-box">
+                    <strong>Mensagem para o revendedor:</strong>
+                    "📢 Parceiros Appgas... Começamos a cobrar uma taxa de conveniência nos pedidos feitos pelo Aplicativo! A partir da próxima semana, vamos adicionar uma taxa extra de R$1,99 em ALGUMAS das vendas... Lembrando que ainda estamos em fase de testes, então nem todas as compras terão essa taxa."
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. Pagamentos -->
+        <section id="pagamentos">
+            <h2><i class="fa-solid fa-file-invoice-dollar"></i> 2. Pagamentos, Cupons e Reembolsos</h2>
+            
+            <div class="qa-block">
+                <div class="question"><span>P:</span> Como funcionam os cupons de desconto?</div>
+                <div class="answer">
+                    Para impulsionar as vendas, a Appgas oferece cupons de desconto aos clientes através de campanhas em redes sociais e notificações. O valor do cupom utilizado pelo cliente é automaticamente abatido do seu faturamento semanal. Você pode conferir os valores detalhados no demonstrativo enviado junto com o boleto.
+                </div>
+                <div class="message-box">
+                    <strong>Mensagem para o revendedor:</strong>
+                    "Com o intuito de aumentar as suas vendas, o Appgas oferece cupons de desconto para os clientes... Os valores dos cupons serão abatidos no seu boleto de cobrança semanal. Você poderá conferir os valores abatidos no seu demonstrativo semanal encaminhado juntamente com seu boleto."
+                </div>
+            </div>
+
+            <div class="qa-block">
+                <div class="question"><span>P:</span> Como funciona o pagamento online?</div>
+                <div class="answer">
+                    Os clientes podem pagar pelos pedidos diretamente no aplicativo.
+                    <ul>
+                        <li><strong>Cartão de Crédito Online:</strong> Reembolsados ou abatidos de boletos futuros no prazo de 30 dias.</li>
+                        <li><strong>Pix e Débito Online:</strong> Abatidos em até 7 dias.</li>
+                    </ul>
+                    Se o valor do seu boleto for menor que o saldo de pagamentos online a receber, o crédito será transferido automaticamente para sua conta corrente.
+                    <br>
+                    <em>Exemplo: Um pedido com pagamento online recebido em 01/04/2023 será compensado no boleto gerado na semana de 01/05/2023.</em>
+                </div>
+                <div class="message-box">
+                    <strong>Mensagem para o revendedor:</strong>
+                    "Olá parceiro... É importante lembrar que todos os pagamentos online feitos através do aplicativo serão abatidos ou reembolsados no prazo de 30 dias. Essa informação consta nos nossos termos e condições de uso da plataforma..."
+                </div>
+            </div>
+
+            <div class="qa-block">
+                <div class="question"><span>P:</span> O que fazer se eu receber na entrega por um pedido que já foi pago online?</div>
+                <div class="answer">
+                    Você deve devolver imediatamente o valor pago em duplicidade ao cliente. É crucial sempre verificar a forma de pagamento no painel antes de finalizar a entrega para evitar transtornos. A reincidência desta prática pode levar ao fechamento temporário da sua loja.
+                </div>
+                <div class="message-box">
+                    <strong>Mensagem para o revendedor:</strong>
+                    "Olá, parceiro, é necessário realizar a devolução do valor pago pelo cliente no momento da entrega. Pois o pedido está pago online pelo app... A reincidência desta prática pode acarretar no fechamento temporário da sua loja no aplicativo."
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Gestão e Operações -->
+        <section id="gestao">
+            <h2><i class="fa-solid fa-desktop"></i> 3. Gestão e Operações no Painel</h2>
+            
+            <div class="qa-block">
+                <div class="question"><span>P:</span> Como posso localizar minha revenda ou ver meu código no painel?</div>
+                <div class="answer">
+                    Acesse o menu <strong>Revendas > Revendas</strong> no seu painel. Use a barra de busca para procurar pelo nome fantasia, código ou CNPJ (use o formato 00.000.000/0001-00). O seu código de revenda também pode ser encontrado na página inicial do painel, ao lado do ícone do seu perfil.
+                </div>
+            </div>
+
+            <div class="qa-block">
+                <div class="question"><span>P:</span> Como posso ligar para o cliente através do painel?</div>
+                <div class="answer">
+                    Para pedidos em andamento:
+                    <ol style="margin-left: 45px;">
+                        <li>Clique no cartão do pedido.</li>
+                        <li>Clique no botão "Ligar para cliente".</li>
+                        <li>Aguarde a chamada no seu telefone cadastrado.</li>
+                        <li>Ao atender, a ligação será conectada diretamente ao cliente, sem que o número dele seja exibido para você.</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="qa-block">
+                <div class="question"><span>P:</span> Como atualizo os preços dos meus produtos?</div>
+                <div class="answer">
+                    Vá em <strong>Revendas > Áreas de Entrega App</strong>. Busque por sua revenda, escolha a área de entrega que deseja modificar e, na seção "Produtos adicionados", atualize os valores. Clique em Salvar no final da página. Repita o processo para cada área de entrega.
+                </div>
+            </div>
+
+            <div class="qa-block">
+                <div class="question"><span>P:</span> Como extraio uma listagem dos meus pedidos?</div>
+                <div class="answer">
+                    Você mesmo pode gerar essa listagem. No seu painel, acesse a área <strong>Financeiro</strong>. A equipe de atendimento não possui acesso a essa funcionalidade para extrair os dados por você.
+                </div>
+                <div class="message-box">
+                    <strong>Mensagem para o revendedor:</strong>
+                    "Olá parceiro, tudo bem? 💙💚 Você consegue verificar a listagem de pedidos no seu painel na área financeira. Nós do time de atendimento não temos acesso. Qualquer dúvida estamos à disposição."
+                </div>
+            </div>
+
+            <div class="qa-block">
+                <div class="question"><span>P:</span> O que fazer se finalizar um pedido por engano antes da entrega?</div>
+                <div class="answer">
+                    Entre em contato com o suporte imediatamente para solicitar a alteração do status do pedido. Lembre-se de finalizar os pedidos apenas após a entrega e o pagamento.
+                </div>
+            </div>
+
+            <div class="qa-block">
+                <div class="question"><span>P:</span> Como funciona o ranking de revendas no app do cliente?</div>
+                <div class="answer">
+                    As revendas serão ordenadas de acordo com a classificação do Ranking Appgas na seguinte ordem:
+                    <br>
+                    <span class="badge bg-diamond">Diamante</span>
+                    <span class="badge bg-gold">Ouro</span>
+                    <span class="badge bg-silver">Prata</span>
+                    <span class="badge bg-bronze">Bronze</span>
+                    <br><br>
+                    Vamos exibir os selos do Ranking Appgas nos cards das revendas. Em caso de empate, o critério de desempate é a maior taxa de sucesso.
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Cadastro -->
+        <section id="cadastro">
+            <h2><i class="fa-solid fa-id-card"></i> 4. Cadastro, Alterações e Descredenciamento</h2>
+            
+            <div class="qa-block">
+                <div class="question"><span>P:</span> Como cadastrar uma nova revenda?</div>
+                <div class="answer">
+                    Precisamos de algumas informações para que nosso time comercial entre em contato.
+                </div>
+                <div class="message-box">
+                    <strong>Informações necessárias:</strong><br>
+                    Nome do proprietário / gestor<br>
+                    CNPJ da revenda<br>
+                    Nome Fantasia<br>
+                    E-mail<br>
+                    Telefone / WhatsApp
+                </div>
+            </div>
+
+            <div class="qa-block">
+                <div class="question"><span>P:</span> Como solicitar alterações cadastrais, de oferta ou de mapa?</div>
+                <div class="answer">
+                    Qualquer solicitação de alteração de dados cadastrais (exceto CNPJ), de oferta ou de mapa de cobertura deve ser encaminhada para análise do time comercial.
+                    <br>
+                    <em>Nota: Preços e horários podem ser alterados diretamente no painel pelo revendedor.</em>
+                </div>
+            </div>
+
+            <div class="qa-block">
+                <div class="question"><span>P:</span> Como solicitar o descredenciamento da plataforma?</div>
+                <div class="answer">
+                    Informe o motivo. Caso a decisão seja final, sua loja será fechada temporariamente para não receber novos pedidos e a solicitação será encaminhada ao setor responsável.
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Problemas e Soluções -->
+        <section id="problemas">
+            <h2><i class="fa-solid fa-triangle-exclamation"></i> 5. Problemas e Soluções</h2>
+            
+            <div class="qa-block">
+                <div class="question"><span>P:</span> Não consigo acessar meu painel. O que fazer?</div>
+                <div class="answer">
+                    <ul>
+                        <li><strong>Sem computador:</strong> Acesse pelo navegador do celular.</li>
+                        <li><strong>Sem senha/email:</strong> Informe o motivo ao suporte para reset de senha ou ajuste de e-mail.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="qa-block">
+                <div class="question"><span>P:</span> Esqueci minha senha ou ela não chegou. Como proceder?</div>
+                <div class="answer">
+                    Use a opção "Esqueci senha" no app ou peça ao suporte um reset manual. Verifique sempre a caixa de Spam.
+                </div>
+            </div>
+
+            <div class="qa-block">
+                <div class="question"><span>P:</span> Por que minha revenda foi fechada temporariamente?</div>
+                <div class="answer">
+                    Motivos comuns:
+                    <ul>
+                        <li>Cancelamento de pedido por demora no aceite ou falta de estoque.</li>
+                        <li>Recusa em aceitar pedidos com cupom.</li>
+                        <li>Acúmulo de mais de seis pedidos em atraso no painel.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="qa-block">
+                <div class="question"><span>P:</span> Minha loja foi fechada por inadimplência. Como reabrir?</div>
+                <div class="answer">
+                    A reabertura ocorre após a quitação do débito. Envie o comprovante para o setor financeiro via chat do painel. A reativação pode levar até 24 horas úteis.
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. Faturamento -->
+        <section id="faturamento">
+            <h2><i class="fa-solid fa-chart-line"></i> 6. Processo de Faturamento</h2>
+            <div class="answer">
+                <p><strong>Frequência:</strong> O faturamento ocorre semanalmente, sempre às segundas-feiras.</p>
+                <br>
+                <ul class="fa-ul">
+                    <li><span class="fa-li"><i class="fa-solid fa-calendar"></i></span><strong>Ciclo:</strong> Segunda a Domingo (Ex: 24/11 a 30/11)</li>
+                    <li><span class="fa-li"><i class="fa-solid fa-file-invoice"></i></span><strong>Faturamento:</strong> Segunda-feira seguinte (Ex: 02/12)</li>
+                    <li><span class="fa-li"><i class="fa-solid fa-clock"></i></span><strong>Vencimento:</strong> Segunda-feira da outra semana (Ex: 09/12)</li>
+                    <li><span class="fa-li"><i class="fa-solid fa-lock"></i></span><strong>Bloqueio:</strong> Quarta-feira às 00:00 se não pago.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- 7. Ranking -->
+        <section id="ranking">
+            <h2><i class="fa-solid fa-trophy"></i> 7. Ranking Appgas</h2>
+            <div class="answer">
+                O Ranking reconhece as revendas com melhor desempenho. A pontuação máxima é de 100 pontos.
+                <br><br>
+                <strong>Classificações:</strong>
+                <div class="ranking-badges">
+                    <span class="badge bg-diamond">Diamante (90-100 pts)</span>
+                    <span class="badge bg-gold">Ouro (75-89 pts)</span>
+                    <span class="badge bg-silver">Prata (60-74 pts)</span>
+                    <span class="badge bg-bronze">Bronze (50-69 pts)</span>
+                </div>
+            </div>
+
+            <h3>Pontuações dos Indicadores</h3>
+            
+            <div class="table-responsive">
+                <h4>7.1 Taxa de Sucesso (Entregas efetivas)</h4>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Taxa de Sucesso</th>
+                            <th>Pontuação</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>95% a 100%</td><td>60 pontos</td></tr>
+                        <tr><td>81% a 94%</td><td>50 pontos</td></tr>
+                        <tr><td>66% a 80%</td><td>40 pontos</td></tr>
+                        <tr><td>50% a 65%</td><td>30 pontos</td></tr>
+                        <tr><td>Abaixo de 50%</td><td>1 ponto</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="table-responsive">
+                <h4>7.2 Tempo Médio de Entrega</h4>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Intervalo</th>
+                            <th>Pontuação</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Até 20 minutos</td><td>20 pontos</td></tr>
+                        <tr><td>21 a 30 minutos</td><td>15 pontos</td></tr>
+                        <tr><td>31 a 45 minutos</td><td>10 pontos</td></tr>
+                        <tr><td>46 a 60 minutos</td><td>5 pontos</td></tr>
+                        <tr><td>Acima de 60 minutos</td><td>1 ponto</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="table-responsive">
+                <h4>7.3 Entrega no Prazo</h4>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Percentual no Prazo</th>
+                            <th>Pontuação</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>90% a 100%</td><td>20 pontos</td></tr>
+                        <tr><td>80% a 89%</td><td>10 pontos</td></tr>
+                        <tr><td>Abaixo de 80%</td><td>1 ponto</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="table-responsive">
+                <h4>7.4 Volumetria (Bônus)</h4>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Pedidos Entregues</th>
+                            <th>Pontuação</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Acima de 500 pedidos</td><td>15 pontos</td></tr>
+                        <tr><td>De 250 a 499 pedidos</td><td>10 pontos</td></tr>
+                        <tr><td>De 0 a 249 pedidos</td><td>0 pontos</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- 8. Entrega e Clientes -->
+        <section id="entrega">
+            <h2><i class="fa-solid fa-truck"></i> 8. Problemas na entrega e com os clientes</h2>
+            
+            <div class="qa-block">
+                <div class="question"><span>P:</span> O cliente não localizou o código de finalização do pedido, o que fazer?</div>
+                <div class="answer">
+                    O código de finalização fica no app, na área <strong>menu > histórico de pedidos > pedido em andamento</strong> (o código tem 4 dígitos). O cliente também pode finalizar clicando em "Recebi minha entrega". Se falhar, contate o suporte.
+                </div>
+            </div>
+
+            <div class="qa-block">
+                <div class="question"><span>P:</span> Estou no endereço e não consigo contato com o cliente?</div>
+                <div class="answer">
+                    Tente contato por WhatsApp ou ligação utilizando o número disponível no card do pedido. Se não obtiver retorno, acione o grupo de suporte da Appgas.
+                </div>
+            </div>
+        </section>
+
+        <!-- 9. Antecipação -->
+        <section id="antecipacao">
+            <h2><i class="fa-solid fa-money-bill-transfer"></i> 9. Antecipação de Repasses</h2>
+            <div class="answer">
+                <p><em>Esta seção aborda a antecipação de repasses e pagamentos online. (Conteúdo em atualização conforme diretrizes da plataforma).</em></p>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('active');
+        }
+
+        function closeSidebar() {
+            if (window.innerWidth <= 992) {
+                document.getElementById('sidebar').classList.remove('active');
+            }
+        }
+    </script>
+</body>
+</html>
